@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-required-role="RESTAURANT">
+<div id="toast" class="toast hidden" aria-live="polite"></div>
+<div class="container app-shell">
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="customer.html">Customer</a>
+        <a href="restaurant.html" class="active">Restaurant</a>
+        <a href="delivery.html">Delivery</a>
+        <a href="admin.html">Admin</a>
+        <div class="nav-session">
+            <span id="currentSessionLabel">Restaurant portal</span>
+            <button id="logoutButton" type="button" class="nav-logout hidden">Logout</button>
+        </div>
+    </nav>
+
+    <header class="header hero">
+        <p class="eyebrow">Restaurant Portal</p>
+        <h1>Restaurant Actions</h1>
+        <p>Manage your digital storefront, keep menu items current, and push every paid order through preparation and readiness.</p>
+        <div class="hero-tags">
+            <span>Kitchen Queue</span>
+            <span>Menu Updates</span>
+            <span>Order Readiness</span>
+        </div>
+    </header>
+
+    <section class="status-strip">
+        <div>
+            <span class="status-dot"></span>
+            <strong id="messageBox">Ready</strong>
+        </div>
+        <span class="status-copy">Restaurant-side actions surface here immediately.</span>
+    </section>
+
+    <div class="dashboard-grid restaurant-metrics">
+        <section class="card metric-card">
+            <span>Seeded Restaurant</span>
+            <strong>#1 Demo Restaurant</strong>
+        </section>
+        <section class="card metric-card">
+            <span>Primary Actions</span>
+            <strong>Menu + Prep Updates</strong>
+        </section>
+        <section class="card metric-card">
+            <span>Best Demo Flow</span>
+            <strong>Confirmed -> Preparing -> Ready</strong>
+        </section>
+    </div>
+
+    <div class="dashboard-grid">
+        <section class="card auth-card">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="text" id="loginUsername" placeholder="Username" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <input type="hidden" id="loginRole" value="RESTAURANT">
+                <button type="submit">Login as Restaurant</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Restaurant Menu</h2>
+            <form id="menuFilterForm">
+                <input type="number" id="menuRestaurantId" min="1" step="1" placeholder="Restaurant ID (try 1)" required>
+                <button type="submit">Load Restaurant Menu</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Add Menu Item</h2>
+            <form id="menuForm">
+                <input type="number" id="menuRestaurantIdCreate" min="1" step="1" placeholder="Restaurant ID" required>
+                <input type="text" id="menuName" placeholder="Item name" required>
+                <input type="text" id="menuDescription" placeholder="Description">
+                <input type="number" id="menuPrice" min="1" step="0.01" placeholder="Price" required>
+                <select id="menuAvailable">
+                    <option value="true">Available</option>
+                    <option value="false">Unavailable</option>
+                </select>
+                <button type="submit">Add Menu Item</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Restaurant Orders</h2>
+            <div class="button-row">
+                <button id="loadOrdersButton" type="button">Load All Orders</button>
+                <button id="loadMenuButton" type="button" class="secondary">Load All Menu Items</button>
+            </div>
+        </section>
+
+        <section class="card full-width">
+            <h2>Update Order Status</h2>
+            <form id="statusForm">
+                <input type="number" id="statusOrderId" min="1" step="1" placeholder="Order ID" required>
+                <select id="statusAction" required>
+                    <option value="prepare">Mark PREPARING</option>
+                    <option value="ready">Mark READY</option>
+                </select>
+                <button type="submit">Update Restaurant Status</button>
+            </form>
+        </section>
+    </div>
+
+    <section class="card output-card">
+        <div class="console-header">
+            <div>
+                <h2>Live Results</h2>
+                <p class="section-copy">Menu updates and order states appear here in a readable format.</p>
+            </div>
+        </div>
+        <div id="outputBox" class="render-surface empty-state">Results will appear here...</div>
+    </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

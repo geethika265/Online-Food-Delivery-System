@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-required-role="DELIVERY_AGENT">
+<div id="toast" class="toast hidden" aria-live="polite"></div>
+<div class="container app-shell">
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="customer.html">Customer</a>
+        <a href="restaurant.html">Restaurant</a>
+        <a href="delivery.html" class="active">Delivery</a>
+        <a href="admin.html">Admin</a>
+        <div class="nav-session">
+            <span id="currentSessionLabel">Delivery portal</span>
+            <button id="logoutButton" type="button" class="nav-logout hidden">Logout</button>
+        </div>
+    </nav>
+
+    <header class="header hero">
+        <p class="eyebrow">Delivery Portal</p>
+        <h1>Delivery Actions</h1>
+        <p>Check assigned deliveries, move active orders out for delivery, and close the loop once the customer receives the order.</p>
+        <div class="hero-tags">
+            <span>Assigned Orders</span>
+            <span>Dispatch Status</span>
+            <span>Final Delivery</span>
+        </div>
+    </header>
+
+    <section class="status-strip">
+        <div>
+            <span class="status-dot"></span>
+            <strong id="messageBox">Ready</strong>
+        </div>
+        <span class="status-copy">Delivery responses show here immediately.</span>
+    </section>
+
+    <div class="dashboard-grid delivery-metrics">
+        <section class="card metric-card">
+            <span>Seeded Agent</span>
+            <strong>#1 Demo Delivery Agent</strong>
+        </section>
+        <section class="card metric-card">
+            <span>Transition Flow</span>
+            <strong>Ready -> Out for Delivery -> Delivered</strong>
+        </section>
+    </div>
+
+    <div class="dashboard-grid">
+        <section class="card auth-card">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="text" id="loginUsername" placeholder="Username" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <input type="hidden" id="loginRole" value="DELIVERY_AGENT">
+                <button type="submit">Login as Delivery Agent</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Assigned Orders</h2>
+            <form id="assignedOrdersForm">
+                <input type="number" id="assignedDeliveryAgentId" min="1" step="1" placeholder="Delivery Agent ID (try 1)" required>
+                <button type="submit">Load Assigned Orders</button>
+            </form>
+        </section>
+
+        <section class="card full-width">
+            <h2>Update Delivery Status</h2>
+            <form id="statusForm">
+                <input type="number" id="statusOrderId" min="1" step="1" placeholder="Order ID" required>
+                <select id="statusAction" required>
+                    <option value="out-for-delivery">Mark OUT_FOR_DELIVERY</option>
+                    <option value="delivered">Mark DELIVERED</option>
+                </select>
+                <button type="submit">Update Delivery Status</button>
+            </form>
+        </section>
+    </div>
+
+    <section class="card output-card">
+        <div class="console-header">
+            <div>
+                <h2>Live Results</h2>
+                <p class="section-copy">Assigned orders and delivery updates appear here instantly.</p>
+            </div>
+        </div>
+        <div id="outputBox" class="render-surface empty-state">Results will appear here...</div>
+    </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

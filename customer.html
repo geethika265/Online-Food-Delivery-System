@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-required-role="CUSTOMER">
+<div id="toast" class="toast hidden" aria-live="polite"></div>
+<div class="container app-shell">
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="customer.html" class="active">Customer</a>
+        <a href="restaurant.html">Restaurant</a>
+        <a href="delivery.html">Delivery</a>
+        <a href="admin.html">Admin</a>
+        <div class="nav-session">
+            <span id="currentSessionLabel">Customer portal</span>
+            <button id="logoutButton" type="button" class="nav-logout hidden">Logout</button>
+        </div>
+    </nav>
+
+    <header class="header hero">
+        <p class="eyebrow">Customer Portal</p>
+        <h1>Customer Actions</h1>
+        <p>Discover food, place an order, pay instantly, follow the delivery journey, and leave feedback after your order is complete.</p>
+        <div class="hero-tags">
+            <span>Quick Order</span>
+            <span>Live Tracking</span>
+            <span>Ratings</span>
+        </div>
+    </header>
+
+    <section class="status-strip">
+        <div>
+            <span class="status-dot"></span>
+            <strong id="messageBox">Ready</strong>
+        </div>
+        <span class="status-copy">Customer-side actions update here instantly.</span>
+    </section>
+
+    <div class="dashboard-grid">
+        <section class="card spotlight">
+            <h2>Featured Restaurant</h2>
+            <div class="spotlight-grid">
+                <div class="food-art"></div>
+                <div>
+                    <h3>Demo Restaurant</h3>
+                    <p class="section-copy">Use restaurant ID <code>1</code> to load the seeded menu and place a full demo order with payment and delivery tracking.</p>
+                    <div class="stat-row">
+                        <span>Restaurant ID: <strong>1</strong></span>
+                        <span>Delivery Agent ID: <strong>1</strong></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="dashboard-grid">
+        <section class="card auth-card">
+            <h2>Session</h2>
+            <p class="section-copy">You are logged in as a customer. Use the actions below to browse, order, pay, track, and review.</p>
+        </section>
+
+        <section class="card">
+            <h2>Browse Menu</h2>
+            <form id="menuFilterForm">
+                <input type="number" id="menuRestaurantId" min="1" step="1" placeholder="Restaurant ID (try 1)" required>
+                <button type="submit">Load Restaurant Menu</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Place Order</h2>
+            <form id="orderForm">
+                <input type="number" id="customerId" min="1" step="1" placeholder="Customer ID" required>
+                <input type="number" id="restaurantId" min="1" step="1" placeholder="Restaurant ID (try 1)" required>
+                <input type="number" id="deliveryAgentId" min="1" step="1" placeholder="Delivery Agent ID (try 1)">
+                <input type="number" id="menuItemId" min="1" step="1" placeholder="Menu Item ID" required>
+                <input type="number" id="quantity" min="1" step="1" placeholder="Quantity" required>
+                <button type="submit">Place Order</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Payment</h2>
+            <form id="paymentForm">
+                <input type="number" id="paymentOrderId" min="1" step="1" placeholder="Order ID" required>
+                <select id="paymentType" required>
+                    <option value="CARD">Card</option>
+                    <option value="UPI">UPI</option>
+                    <option value="COD">Cash On Delivery</option>
+                </select>
+                <input type="text" id="paymentDetails" placeholder="Card/UPI details or leave blank for COD">
+                <button type="submit">Process Payment</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Track Order</h2>
+            <form id="trackForm">
+                <input type="number" id="trackOrderId" min="1" step="1" placeholder="Order ID" required>
+                <button type="submit">Track Order</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Cancel Order</h2>
+            <form id="cancelForm">
+                <input type="number" id="cancelOrderId" min="1" step="1" placeholder="Order ID to cancel" required>
+                <button type="submit">Cancel Order</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Order History</h2>
+            <form id="historyForm">
+                <input type="number" id="historyCustomerId" min="1" step="1" placeholder="Customer ID for order history" required>
+                <button type="submit">Load Customer History</button>
+            </form>
+        </section>
+
+        <section class="card full-width">
+            <h2>Review</h2>
+            <form id="reviewForm">
+                <input type="number" id="reviewOrderId" min="1" step="1" placeholder="Delivered Order ID" required>
+                <input type="number" id="reviewCustomerId" min="1" step="1" placeholder="Customer ID" required>
+                <input type="number" id="reviewRating" min="1" max="5" placeholder="Rating (1-5)" required>
+                <input type="text" id="reviewComment" placeholder="Review comment" required>
+                <button type="submit">Submit Review</button>
+            </form>
+        </section>
+    </div>
+
+    <section class="card output-card">
+        <div class="console-header">
+            <div>
+                <h2>Live Results</h2>
+                <p class="section-copy">Actions are rendered here as readable customer-facing results.</p>
+            </div>
+        </div>
+        <div id="outputBox" class="render-surface empty-state">Results will appear here...</div>
+    </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-required-role="ADMIN">
+<div id="toast" class="toast hidden" aria-live="polite"></div>
+<div class="container app-shell">
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="customer.html">Customer</a>
+        <a href="restaurant.html">Restaurant</a>
+        <a href="delivery.html">Delivery</a>
+        <a href="admin.html" class="active">Admin</a>
+        <div class="nav-session">
+            <span id="currentSessionLabel">Admin portal</span>
+            <button id="logoutButton" type="button" class="nav-logout hidden">Logout</button>
+        </div>
+    </nav>
+
+    <header class="header hero">
+        <p class="eyebrow">Admin Portal</p>
+        <h1>Admin Actions</h1>
+        <p>Monitor platform activity across customers, orders, reviews, and menu data from a central operations dashboard.</p>
+        <div class="hero-tags">
+            <span>Platform Overview</span>
+            <span>Customer Records</span>
+            <span>Reviews Audit</span>
+        </div>
+    </header>
+
+    <section class="status-strip">
+        <div>
+            <span class="status-dot"></span>
+            <strong id="messageBox">Ready</strong>
+        </div>
+        <span class="status-copy">Admin results appear here as soon as a request completes.</span>
+    </section>
+
+    <div class="dashboard-grid admin-metrics">
+        <section class="card metric-card">
+            <span>Access Level</span>
+            <strong>Platform Admin</strong>
+        </section>
+        <section class="card metric-card">
+            <span>Primary Views</span>
+            <strong>Customers, Orders, Menu, Reviews</strong>
+        </section>
+    </div>
+
+    <div class="dashboard-grid">
+        <section class="card auth-card">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="text" id="loginUsername" placeholder="Username" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <input type="hidden" id="loginRole" value="ADMIN">
+                <button type="submit">Login as Admin</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Platform Data</h2>
+            <div class="button-row">
+                <button id="loadCustomersButton" type="button">Load All Customers</button>
+                <button id="loadOrdersButton" type="button">Load All Orders</button>
+                <button id="loadMenuButton" type="button" class="secondary">Load All Menu Items</button>
+            </div>
+        </section>
+
+        <section class="card full-width">
+            <h2>Customer Reviews</h2>
+            <form id="customerReviewsForm">
+                <input type="number" id="reviewCustomerLookupId" min="1" step="1" placeholder="Customer ID" required>
+                <button type="submit">Load Customer Reviews</button>
+            </form>
+        </section>
+    </div>
+
+    <section class="card output-card">
+        <div class="console-header">
+            <div>
+                <h2>Live Results</h2>
+                <p class="section-copy">Customers, orders, menu items, and reviews are rendered here in the page itself.</p>
+            </div>
+        </div>
+        <div id="outputBox" class="render-surface empty-state">Results will appear here...</div>
+    </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

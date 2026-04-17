@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Food Delivery System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-required-role="">
+<div id="toast" class="toast hidden" aria-live="polite"></div>
+<div class="container app-shell">
+    <nav class="nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="register.html">Register</a>
+        <a href="customer.html">Customer</a>
+        <a href="restaurant.html">Restaurant</a>
+        <a href="delivery.html">Delivery</a>
+        <a href="admin.html">Admin</a>
+        <div class="nav-session">
+            <span id="currentSessionLabel">Not signed in</span>
+            <button id="logoutButton" type="button" class="nav-logout hidden">Logout</button>
+        </div>
+    </nav>
+
+    <header class="header hero hero-home">
+        <div>
+            <p class="eyebrow">Mini Project Demo</p>
+            <h1>Online Food Delivery System</h1>
+            <p class="hero-copy">A multi-role food ordering and delivery platform for customers, restaurants, delivery agents, and admins. Log in and jump straight into the workflow that belongs to your role.</p>
+            <div class="hero-tags">
+                <span>Order Tracking</span>
+                <span>Payments</span>
+                <span>Menu Management</span>
+                <span>Delivery Updates</span>
+            </div>
+        </div>
+        <div class="hero-note">
+            <p>Live Backend</p>
+            <code>http://localhost:8080</code>
+            <div class="hero-stat-grid">
+                <div>
+                    <strong>4</strong>
+                    <span>Role portals</span>
+                </div>
+                <div>
+                    <strong>1</strong>
+                    <span>Integrated app</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="status-strip">
+        <div>
+            <span class="status-dot"></span>
+            <strong id="messageBox">Ready</strong>
+        </div>
+        <span class="status-copy">Responses appear instantly here and in the console panel.</span>
+    </section>
+
+    <div class="dashboard-grid dashboard-home">
+        <section class="card panel-emphasis auth-card">
+            <h2>Login</h2>
+            <p class="section-copy">Use the home login for admin or customer access. Restaurant and delivery accounts can sign in directly on their own pages.</p>
+            <form id="loginForm">
+                <input type="text" id="loginUsername" placeholder="Username" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p class="form-footnote">
+                New customer?
+                <a href="register.html">Create an account</a>
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Role Pages</h2>
+            <div class="role-links">
+                <a class="role-link" href="customer.html">
+                    <strong>Customer</strong>
+                    <span>Browse menu, order, pay, track, cancel, review</span>
+                </a>
+                <a class="role-link" href="restaurant.html">
+                    <strong>Restaurant</strong>
+                    <span>Manage menu and update restaurant-side order states</span>
+                </a>
+                <a class="role-link" href="delivery.html">
+                    <strong>Delivery Agent</strong>
+                    <span>View assigned orders and update delivery status</span>
+                </a>
+                <a class="role-link" href="admin.html">
+                    <strong>Admin</strong>
+                    <span>View customers, orders, reviews, and menu data</span>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <div class="dashboard-grid lower-grid">
+        <section class="card">
+            <h2>Experience Flow</h2>
+            <div class="timeline">
+                <div><strong>1</strong><span>Customer browses menu and places an order</span></div>
+                <div><strong>2</strong><span>Payment confirms the order</span></div>
+                <div><strong>3</strong><span>Restaurant prepares and marks it ready</span></div>
+                <div><strong>4</strong><span>Delivery agent picks up and completes delivery</span></div>
+            </div>
+        </section>
+
+        <section class="card output-card output-card-compact">
+            <div class="console-header">
+                <div>
+                    <h2>Live Results</h2>
+                    <p class="section-copy">Immediate in-page responses without technical JSON output.</p>
+                </div>
+            </div>
+            <div id="outputBox" class="render-surface empty-state">Results will appear here...</div>
+        </section>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
